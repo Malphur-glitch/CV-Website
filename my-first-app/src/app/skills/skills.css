@@ -18,10 +18,6 @@ ul {
   cursor: pointer;
 }
 
-.skill:hover {
-  border-color: #7a1f3d;
-  background: #f8f1f4;
-}
 
 @media (max-width: 600px) {
   ul {

@@ -1,3 +1,17 @@
+:root {
+  --brand: #7a1f3d;
+  --brand-deep: #5a1530;
+  --brand-tint: #f8f1f4;
+  --spark: #e10600;              /* keep the card's red as a rare accent, not a second brand */
+  --surface: rgba(255, 255, 255, 0.92);
+  --radius: 8px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-1: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-3: 0 24px 36px -22px rgba(14, 15, 17, 0.65);
+  --font-display: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+}
+h1, h2, .section-title { font-family: var(--font-display); letter-spacing: 0.04em; }
+
 body {
   margin: 0;
   color: #252525;
@@ -19,11 +33,96 @@ section {
   backdrop-filter: blur(4px);
 }
 
-.section-title {
-  color: #7a1f3d;
-  border-bottom: 1px solid #aaaaaa;
-  padding-bottom: 6px;
-  margin-top: 0;
-  text-transform: uppercase;
-  font-size: 1.15rem;
+.page-head {
+  margin: 0 0 26px;
+  padding: 24px 28px;
+  background: rgba(20, 10, 14, 0.85);
+  border-left: 6px solid #5a1530;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+}
+
+.page-head h1 {
+  margin: 0 0 6px;
+  color: #ffffff;
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+
+.page-head .lead {
+  margin: 0;
+  color: #c79eae;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 600px) {
+  .page-head h1 { font-size: 1.9rem; }
+}
+
+/* Page container, shared by every routed page. */
+.resume {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 32px;
+}
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.topnav { position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35); }
+
+/* Tier 1: big cards (lift + stripe sweep) */
+.fx-card {
+  --fx-accent: var(--brand);
+  --fx-stripe-w: 64px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.fx-card::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: calc(var(--fx-stripe-w) * -2);
+  width: var(--fx-stripe-w);
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    var(--fx-accent) 0 55%, transparent 55% 70%, var(--fx-accent) 70% 100%);
+  transform: skewX(-22deg);
+}
+@media (hover: hover) {                       /* no sticky-hover on touch screens */
+  .fx-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-3); }
+  .fx-card:hover::before { animation: fx-stripe-sweep 0.8s var(--ease) both; }
+}
+@keyframes fx-stripe-sweep {
+  from { left: calc(var(--fx-stripe-w) * -2); opacity: 0.9; }
+  to   { left: calc(100% + var(--fx-stripe-w)); opacity: 0.9; }
+}
+
+/* Tier 2: small controls (your .tag hover: fill + 1px lift) */
+.fx-chip {
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease),
+              border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+@media (hover: hover) {
+  .fx-chip:hover {
+    background: var(--fx-accent, var(--brand));
+    border-color: transparent;
+    color: #fff;
+    transform: translateY(-1px);
+  }
+}
+.fx-chip:active { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-card, .fx-chip { transition: none; }
+  .fx-card:hover { transform: none; }
+  .fx-card:hover::before { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .resume {
+    margin: 24px auto;
+    padding: 0 18px;
+  }
 }
